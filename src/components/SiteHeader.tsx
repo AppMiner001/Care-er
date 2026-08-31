@@ -16,6 +16,7 @@ const primaryNav = [
   { to: "/tjanster/bemanning", label: "Bemanning" },
   { to: "/tjanster/utbildning", label: "Utbildning" },
   { to: "/tjanster/change", label: "Transformation" },
+  { to: "/om-oss", label: "Om oss" },
 ] as const;
 
 const careerNav = { to: "/karriar", label: "Karriär" } as const;
@@ -143,7 +144,7 @@ export function SiteHeader({ forceDark = false }: { forceDark?: boolean }) {
 
           {/* Desktop nav */}
           <nav
-            className={`hidden lg:flex items-center gap-7 transition-opacity duration-300 ${navVisible ? "opacity-100" : "opacity-0 pointer-events-none"}`}
+            className={`hidden lg:flex items-center gap-5 xl:gap-7 transition-opacity duration-300 ${navVisible ? "opacity-100" : "opacity-0 pointer-events-none"}`}
           >
             {primaryNav.map((n) => (
               <Link

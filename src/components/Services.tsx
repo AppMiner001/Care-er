@@ -40,7 +40,6 @@ export function Services() {
   return (
     <section id="tjanster" className="py-16 md:py-44 scroll-mt-24">
       <div className="container-care">
-
         <div ref={headingRef} data-reveal className="mb-12 md:mb-32 max-w-2xl">
           <p className="eyebrow text-[var(--color-ink)]/60 mb-7">Tjänster</p>
           <h2 className="display-xl text-[var(--color-ink)]">
@@ -50,9 +49,12 @@ export function Services() {
               Ett syfte.
             </span>
           </h2>
-          <p className="mt-7 md:mt-9 max-w-xl text-lg md:text-xl leading-relaxed text-[var(--color-ink)]/65" style={{ fontWeight: 300 }}>
-            Vi stärker kundmötet genom att hitta rätt människor, förbereda dem
-            för uppgiften och utveckla beteenden som håller över tid.
+          <p
+            className="mt-7 md:mt-9 max-w-xl text-lg md:text-xl leading-relaxed text-[var(--color-ink)]/65"
+            style={{ fontWeight: 300 }}
+          >
+            Vi stärker kundmötet genom att hitta rätt människor, förbereda dem för uppgiften och
+            utveckla beteenden som håller över tid.
           </p>
         </div>
 
@@ -77,7 +79,6 @@ export function Services() {
             />
           ))}
         </div>
-
       </div>
     </section>
   );
@@ -117,7 +118,7 @@ function ServiceRow({
       {/* Ghost index number */}
       <span
         aria-hidden
-        className="absolute right-8 md:right-16 top-1/2 -translate-y-1/2 font-bold leading-none text-[var(--color-ink)]/[0.05] group-hover:text-[var(--color-ink)]/[0.09] transition-colors duration-500 pointer-events-none select-none"
+        className="absolute right-8 md:right-16 top-1/2 -translate-y-1/2 font-bold leading-none text-[var(--color-ink)]/[0.07] group-hover:text-[var(--color-ink)]/[0.16] transition-colors duration-500 pointer-events-none select-none"
         style={{ fontSize: "clamp(6rem, 18vw, 16rem)", letterSpacing: "-0.05em" }}
       >
         {service.index}

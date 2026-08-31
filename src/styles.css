@@ -126,6 +126,9 @@
   /* Deep near-black, slightly blue */
   --ink: oklch(0.13 0.04 271);
 
+  /* Slightly softer dark reserved for the company contact dialog */
+  --color-contact-dialog: oklch(0.17 0.035 271);
+
   --card: oklch(0.975 0.003 82);
   --card-foreground: oklch(0.13 0.04 271);
   --popover: oklch(0.975 0.003 82);

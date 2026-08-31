@@ -96,6 +96,15 @@ export function SiteFooter() {
               </li>
               <li>
                 <Link
+                  to="/om-oss"
+                  className="text-[var(--color-background)]/75 transition-colors duration-200 hover:text-[var(--color-background)]"
+                  style={{ fontWeight: 300 }}
+                >
+                  Om oss
+                </Link>
+              </li>
+              <li>
+                <Link
                   to="/integritet"
                   className="text-[var(--color-background)]/75 transition-colors duration-200 hover:text-[var(--color-background)]"
                   style={{ fontWeight: 300 }}

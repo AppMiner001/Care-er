@@ -64,7 +64,7 @@ export function CompanyContactDialog({
       }}
       aria-labelledby={titleId}
       aria-describedby={descriptionId}
-      className="fixed left-1/2 top-1/2 m-0 max-h-[calc(100svh-1rem)] w-[calc(100%-1rem)] max-w-[70rem] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-[1.5rem] border border-white/10 bg-[var(--color-ink)] p-0 text-[var(--color-background)] shadow-2xl outline-none backdrop:bg-[oklch(0.04_0.02_271/0.74)] backdrop:backdrop-blur-sm sm:w-[calc(100%-2rem)] sm:rounded-[1.75rem]"
+      className="fixed left-1/2 top-1/2 m-0 max-h-[calc(100svh-1rem)] w-[calc(100%-1rem)] max-w-[70rem] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-[1.5rem] border border-white/10 bg-[var(--color-contact-dialog)] p-0 text-[var(--color-background)] shadow-2xl outline-none backdrop:bg-[oklch(0.04_0.02_271/0.74)] backdrop:backdrop-blur-sm sm:w-[calc(100%-2rem)] sm:rounded-[1.75rem]"
     >
       <div className="relative max-h-[calc(100svh-1rem)] overflow-y-auto overscroll-contain px-5 pb-6 pt-6 sm:px-7 sm:pb-8 sm:pt-8 md:px-9 md:pb-9 md:pt-9 lg:px-11 lg:pb-10 lg:pt-10">
         <button

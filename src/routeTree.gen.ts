@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as OmOssRouteImport } from './routes/om-oss'
 import { Route as KarriarRouteImport } from './routes/karriar'
 import { Route as IntegritetRouteImport } from './routes/integritet'
 import { Route as IndexRouteImport } from './routes/index'
@@ -21,6 +22,11 @@ import { Route as TjansterBemanningRouteImport } from './routes/tjanster.bemanni
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OmOssRoute = OmOssRouteImport.update({
+  id: '/om-oss',
+  path: '/om-oss',
   getParentRoute: () => rootRouteImport,
 } as any)
 const KarriarRoute = KarriarRouteImport.update({
@@ -63,6 +69,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/integritet': typeof IntegritetRoute
   '/karriar': typeof KarriarRoute
+  '/om-oss': typeof OmOssRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tjanster/bemanning': typeof TjansterBemanningRoute
   '/tjanster/change': typeof TjansterChangeRoute
@@ -73,6 +80,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/integritet': typeof IntegritetRoute
   '/karriar': typeof KarriarRoute
+  '/om-oss': typeof OmOssRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tjanster/bemanning': typeof TjansterBemanningRoute
   '/tjanster/change': typeof TjansterChangeRoute
@@ -84,6 +92,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/integritet': typeof IntegritetRoute
   '/karriar': typeof KarriarRoute
+  '/om-oss': typeof OmOssRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tjanster/bemanning': typeof TjansterBemanningRoute
   '/tjanster/change': typeof TjansterChangeRoute
@@ -96,6 +105,7 @@ export interface FileRouteTypes {
     | '/'
     | '/integritet'
     | '/karriar'
+    | '/om-oss'
     | '/sitemap.xml'
     | '/tjanster/bemanning'
     | '/tjanster/change'
@@ -106,6 +116,7 @@ export interface FileRouteTypes {
     | '/'
     | '/integritet'
     | '/karriar'
+    | '/om-oss'
     | '/sitemap.xml'
     | '/tjanster/bemanning'
     | '/tjanster/change'
@@ -116,6 +127,7 @@ export interface FileRouteTypes {
     | '/'
     | '/integritet'
     | '/karriar'
+    | '/om-oss'
     | '/sitemap.xml'
     | '/tjanster/bemanning'
     | '/tjanster/change'
@@ -127,6 +139,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   IntegritetRoute: typeof IntegritetRoute
   KarriarRoute: typeof KarriarRoute
+  OmOssRoute: typeof OmOssRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TjansterBemanningRoute: typeof TjansterBemanningRoute
   TjansterChangeRoute: typeof TjansterChangeRoute
@@ -141,6 +154,13 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/om-oss': {
+      id: '/om-oss'
+      path: '/om-oss'
+      fullPath: '/om-oss'
+      preLoaderRoute: typeof OmOssRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/karriar': {
@@ -199,6 +219,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   IntegritetRoute: IntegritetRoute,
   KarriarRoute: KarriarRoute,
+  OmOssRoute: OmOssRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TjansterBemanningRoute: TjansterBemanningRoute,
   TjansterChangeRoute: TjansterChangeRoute,

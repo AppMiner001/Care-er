@@ -338,7 +338,7 @@ function PillarRow({
   pillar,
   index,
   dimmed,
-  isActive: _isActive,
+  isActive,
   onHover,
   onLeave,
 }: {
@@ -366,7 +366,9 @@ function PillarRow({
     >
       <span
         aria-hidden
-        className="absolute right-0 top-1/2 -translate-y-1/2 font-bold leading-none text-[var(--color-ink)]/[0.05] group-hover:text-[var(--color-ink)]/[0.09] transition-colors duration-500 pointer-events-none select-none"
+        className={`absolute right-0 top-1/2 -translate-y-1/2 font-bold leading-none transition-colors duration-500 pointer-events-none select-none ${
+          isActive ? "text-[var(--color-ink)]/[0.16]" : "text-[var(--color-ink)]/[0.07]"
+        }`}
         style={{ fontSize: "clamp(6rem, 18vw, 16rem)", letterSpacing: "-0.05em" }}
       >
         0{index + 1}
