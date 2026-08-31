@@ -16,7 +16,7 @@ const primaryNav = [
   { to: "/tjanster/bemanning", label: "Bemanning" },
   { to: "/tjanster/utbildning", label: "Utbildning" },
   { to: "/tjanster/change", label: "Transformation" },
-  { to: "/om-oss", label: "Om oss" },
+  { to: "/om-oss", label: "Om care-er" },
 ] as const;
 
 const careerNav = { to: "/karriar", label: "Karriär" } as const;

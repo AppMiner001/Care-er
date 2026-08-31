@@ -100,7 +100,7 @@ export function SiteFooter() {
                   className="text-[var(--color-background)]/75 transition-colors duration-200 hover:text-[var(--color-background)]"
                   style={{ fontWeight: 300 }}
                 >
-                  Om oss
+                  Om care-er
                 </Link>
               </li>
               <li>

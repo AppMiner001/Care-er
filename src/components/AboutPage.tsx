@@ -58,12 +58,14 @@ const team: readonly TeamMember[] = [
     role: "Marknadsförare · Systemutvecklare",
     areas: "Marknadsföring · Systemutveckling",
     email: "ivar@care-er.se",
+    phone: { label: "031-7610800", href: "tel:+46317610800" },
   },
   {
     name: "Sigrid Lomsec",
     role: "Ekonomichef",
     areas: "Ekonomi · Administration · Kvalitetssäkring",
     email: "sigrid@care-er.se",
+    phone: { label: "073-5003832", href: "tel:+46735003832" },
   },
   {
     name: "Sofie Adolfsson",
@@ -71,11 +73,6 @@ const team: readonly TeamMember[] = [
     areas: "Avtalshantering · Juridik · HR",
     email: "sofie@care-er.se",
     phone: { label: "031-7610800", href: "tel:+46317610800" },
-  },
-  {
-    name: "Eric Lindberg",
-    role: "Utbildare · Tränare",
-    areas: "Försäljning · Rådgivning · Coachning",
   },
 ] as const;
 
