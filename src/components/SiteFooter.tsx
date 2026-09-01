@@ -17,7 +17,7 @@ export function SiteFooter() {
                 className="text-[var(--color-background)]/65 leading-relaxed block"
                 style={{ fontWeight: 300, lineHeight: 1.7 }}
               >
-                Vi utvecklar människor, beteenden och arbetssätt inom Rekrytering, Bemanning,
+                Vi utvecklar människor, beteenden och arbetssätt genom Rekrytering, Bemanning,
                 Utbildning och Transformation — för organisationer som vet att kundmötet är deras
                 viktigaste tillgång.
               </span>
@@ -70,11 +70,11 @@ export function SiteFooter() {
               </li>
               <li>
                 <a
-                  href="tel:+46317610800"
+                  href="tel:+46313735100"
                   className="text-[var(--color-background)]/75 hover:text-[var(--color-background)] transition-colors duration-200"
                   style={{ fontWeight: 300 }}
                 >
-                  031-761 08 00
+                  +46 31 373 51 00
                 </a>
               </li>
               <li>

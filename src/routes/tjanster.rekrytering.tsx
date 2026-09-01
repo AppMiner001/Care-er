@@ -23,7 +23,7 @@ export const Route = createFileRoute("/tjanster/rekrytering")({
   component: () => (
     <ServicePage
       eyebrow="Tjänst 01"
-      title="Rekrytering för det som finns kvar om tre år."
+      title="Varje rekrytering formar nästa kundmöte."
       lede="En rekrytering handlar om mer än vem som klarar jobbet idag. Den handlar om vilken kultur, vilka beteenden och vilka kundmöten ni vill bygga för imorgon."
       intro="Vi börjar inte med CV:t. Vi börjar i verksamheten. Vilka människor behöver ni för att stärka kulturen, kundmötet och det företag ni vill vara om tre år? Först därefter börjar vi leta."
       insight={{

@@ -589,7 +589,7 @@ function RelationshipSection({ onJoin }: { onJoin: () => void }) {
               letterSpacing: "-0.04em",
             }}
           >
-            Får du ett jobb genom oss börjar inte vår relation ta slut.
+            Får du ett jobb genom oss tar inte vår relation slut.
           </p>
           <h2
             className="mt-3 text-[var(--color-background)]"

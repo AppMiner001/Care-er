@@ -177,9 +177,9 @@ function CompanyContactForm({
           </p>
           <a
             className="block text-white/72 transition-colors hover:text-white"
-            href="tel:+46317610800"
+            href="tel:+46313735100"
           >
-            031-761 08 00
+            +46 31 373 51 00
           </a>
         </div>
       </div>
