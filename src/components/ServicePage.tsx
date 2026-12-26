@@ -20,10 +20,7 @@ export interface ServicePageProps {
   next?: {
     label: string;
     to:
-      | "/tjanster/bemanning"
-      | "/tjanster/rekrytering"
-      | "/tjanster/utbildning"
-      | "/tjanster/change";
+      "/tjanster/bemanning" | "/tjanster/rekrytering" | "/tjanster/utbildning" | "/tjanster/change";
   };
 }
 

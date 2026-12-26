@@ -9,29 +9,19 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as OmOssRouteImport } from './routes/om-oss'
-import { Route as KarriarRouteImport } from './routes/karriar'
-import { Route as IntegritetRouteImport } from './routes/integritet'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as TjansterUtbildningRouteImport } from './routes/tjanster.utbildning'
-import { Route as TjansterRekryteringRouteImport } from './routes/tjanster.rekrytering'
-import { Route as TjansterChangeRouteImport } from './routes/tjanster.change'
+import { Route as IntegritetRouteImport } from './routes/integritet'
+import { Route as KarriarRouteImport } from './routes/karriar'
+import { Route as OmOssRouteImport } from './routes/om-oss'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TjansterBemanningRouteImport } from './routes/tjanster.bemanning'
+import { Route as TjansterChangeRouteImport } from './routes/tjanster.change'
+import { Route as TjansterRekryteringRouteImport } from './routes/tjanster.rekrytering'
+import { Route as TjansterUtbildningRouteImport } from './routes/tjanster.utbildning'
 
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OmOssRoute = OmOssRouteImport.update({
-  id: '/om-oss',
-  path: '/om-oss',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const KarriarRoute = KarriarRouteImport.update({
-  id: '/karriar',
-  path: '/karriar',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IntegritetRoute = IntegritetRouteImport.update({
@@ -39,19 +29,24 @@ const IntegritetRoute = IntegritetRouteImport.update({
   path: '/integritet',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const KarriarRoute = KarriarRouteImport.update({
+  id: '/karriar',
+  path: '/karriar',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TjansterUtbildningRoute = TjansterUtbildningRouteImport.update({
-  id: '/tjanster/utbildning',
-  path: '/tjanster/utbildning',
+const OmOssRoute = OmOssRouteImport.update({
+  id: '/om-oss',
+  path: '/om-oss',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TjansterRekryteringRoute = TjansterRekryteringRouteImport.update({
-  id: '/tjanster/rekrytering',
-  path: '/tjanster/rekrytering',
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TjansterBemanningRoute = TjansterBemanningRouteImport.update({
+  id: '/tjanster/bemanning',
+  path: '/tjanster/bemanning',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TjansterChangeRoute = TjansterChangeRouteImport.update({
@@ -59,9 +54,14 @@ const TjansterChangeRoute = TjansterChangeRouteImport.update({
   path: '/tjanster/change',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TjansterBemanningRoute = TjansterBemanningRouteImport.update({
-  id: '/tjanster/bemanning',
-  path: '/tjanster/bemanning',
+const TjansterRekryteringRoute = TjansterRekryteringRouteImport.update({
+  id: '/tjanster/rekrytering',
+  path: '/tjanster/rekrytering',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TjansterUtbildningRoute = TjansterUtbildningRouteImport.update({
+  id: '/tjanster/utbildning',
+  path: '/tjanster/utbildning',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -149,25 +149,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/om-oss': {
-      id: '/om-oss'
-      path: '/om-oss'
-      fullPath: '/om-oss'
-      preLoaderRoute: typeof OmOssRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/karriar': {
-      id: '/karriar'
-      path: '/karriar'
-      fullPath: '/karriar'
-      preLoaderRoute: typeof KarriarRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/integritet': {
@@ -177,25 +163,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IntegritetRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/karriar': {
+      id: '/karriar'
+      path: '/karriar'
+      fullPath: '/karriar'
+      preLoaderRoute: typeof KarriarRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/tjanster/utbildning': {
-      id: '/tjanster/utbildning'
-      path: '/tjanster/utbildning'
-      fullPath: '/tjanster/utbildning'
-      preLoaderRoute: typeof TjansterUtbildningRouteImport
+    '/om-oss': {
+      id: '/om-oss'
+      path: '/om-oss'
+      fullPath: '/om-oss'
+      preLoaderRoute: typeof OmOssRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/tjanster/rekrytering': {
-      id: '/tjanster/rekrytering'
-      path: '/tjanster/rekrytering'
-      fullPath: '/tjanster/rekrytering'
-      preLoaderRoute: typeof TjansterRekryteringRouteImport
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tjanster/bemanning': {
+      id: '/tjanster/bemanning'
+      path: '/tjanster/bemanning'
+      fullPath: '/tjanster/bemanning'
+      preLoaderRoute: typeof TjansterBemanningRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tjanster/change': {
@@ -205,11 +198,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TjansterChangeRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/tjanster/bemanning': {
-      id: '/tjanster/bemanning'
-      path: '/tjanster/bemanning'
-      fullPath: '/tjanster/bemanning'
-      preLoaderRoute: typeof TjansterBemanningRouteImport
+    '/tjanster/rekrytering': {
+      id: '/tjanster/rekrytering'
+      path: '/tjanster/rekrytering'
+      fullPath: '/tjanster/rekrytering'
+      preLoaderRoute: typeof TjansterRekryteringRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tjanster/utbildning': {
+      id: '/tjanster/utbildning'
+      path: '/tjanster/utbildning'
+      fullPath: '/tjanster/utbildning'
+      preLoaderRoute: typeof TjansterUtbildningRouteImport
       parentRoute: typeof rootRouteImport
     }
   }

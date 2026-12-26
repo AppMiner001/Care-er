@@ -26,23 +26,6 @@ function brandedErrorResponse(): Response {
   });
 }
 
-// TanStack uses raw NUL separators in inline route IDs. Emit the equivalent
-// JavaScript escape so text readers don't mistake the HTML for binary data.
-function escapeRouteSeparators() {
-  const escaped = new TextEncoder().encode("\\u0000");
-  return new TransformStream<Uint8Array<ArrayBuffer>, Uint8Array<ArrayBuffer>>({
-    transform(chunk, controller) {
-      let start = 0;
-      for (let i = chunk.indexOf(0); i !== -1; i = chunk.indexOf(0, start)) {
-        if (i > start) controller.enqueue(chunk.subarray(start, i));
-        controller.enqueue(escaped);
-        start = i + 1;
-      }
-      if (start < chunk.length) controller.enqueue(chunk.subarray(start));
-    },
-  });
-}
-
 function withSecurityHeaders(response: Response): Response {
   const headers = new Headers(response.headers);
   headers.set(
@@ -54,16 +37,7 @@ function withSecurityHeaders(response: Response): Response {
   headers.set("X-Content-Type-Options", "nosniff");
   headers.set("X-Frame-Options", "DENY");
 
-  let body = response.body;
-  if (
-    body &&
-    headers.get("content-type")?.startsWith("text/html") &&
-    !headers.has("content-encoding")
-  ) {
-    headers.delete("content-length");
-    body = body.pipeThrough(escapeRouteSeparators());
-  }
-  return new Response(body, {
+  return new Response(response.body, {
     status: response.status,
     statusText: response.statusText,
     headers,
