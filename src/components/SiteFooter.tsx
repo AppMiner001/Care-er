@@ -1,9 +1,10 @@
 import { Link } from "@tanstack/react-router";
+import { company } from "@/lib/site-config";
 import { Logo } from "./Logo";
 
 export function SiteFooter() {
   return (
-    <footer className="bg-[var(--color-ink)] text-[var(--color-background)]">
+    <footer id="sidfot" className="bg-[var(--color-ink)] text-[var(--color-background)]">
       <div className="container-care py-10 md:py-16">
         <div className="grid md:grid-cols-[1.8fr_1fr_1fr] gap-14 md:gap-12">
           {/* Brand */}
@@ -56,30 +57,30 @@ export function SiteFooter() {
             <ul className="space-y-3.5 text-sm">
               <li>
                 <a
-                  href="mailto:hej@care-er.se"
+                  href={`mailto:${company.email}`}
                   className="text-[var(--color-background)]/75 hover:text-[var(--color-background)] transition-colors duration-200"
                   style={{ fontWeight: 300 }}
                 >
-                  hej@care-er.se
+                  {company.email}
                 </a>
               </li>
               <li className="text-[var(--color-background)]/60" style={{ fontWeight: 300 }}>
-                Föreningsgatan 14
+                {company.street}
                 <br />
-                411 27 Göteborg
+                {company.postalCode} {company.city}
               </li>
               <li>
                 <a
-                  href="tel:+46313735100"
+                  href={`tel:${company.phone.replaceAll(" ", "")}`}
                   className="text-[var(--color-background)]/75 hover:text-[var(--color-background)] transition-colors duration-200"
                   style={{ fontWeight: 300 }}
                 >
-                  +46 31 373 51 00
+                  {company.phone}
                 </a>
               </li>
               <li>
                 <a
-                  href="https://www.linkedin.com/company/115801362/"
+                  href={company.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-[var(--color-background)]/75 hover:text-[var(--color-background)] transition-colors duration-200 inline-flex items-center gap-1.5 group"
@@ -94,24 +95,21 @@ export function SiteFooter() {
                   </span>
                 </a>
               </li>
-              <li>
-                <Link
-                  to="/om-oss"
-                  className="text-[var(--color-background)]/75 transition-colors duration-200 hover:text-[var(--color-background)]"
-                  style={{ fontWeight: 300 }}
-                >
-                  Om care-er
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/integritet"
-                  className="text-[var(--color-background)]/75 transition-colors duration-200 hover:text-[var(--color-background)]"
-                  style={{ fontWeight: 300 }}
-                >
-                  Integritet
-                </Link>
-              </li>
+              {[
+                { to: "/om-oss", label: "Om care-er" },
+                { to: "/karriar", label: "Karriär" },
+                { to: "/integritet", label: "Integritet" },
+              ].map(({ to, label }) => (
+                <li key={to}>
+                  <Link
+                    to={to}
+                    className="text-[var(--color-background)]/75 transition-colors duration-200 hover:text-[var(--color-background)]"
+                    style={{ fontWeight: 300 }}
+                  >
+                    {label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
         </div>

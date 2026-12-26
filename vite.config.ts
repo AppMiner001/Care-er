@@ -5,8 +5,23 @@
 //     error logger plugins, and sandbox detection (port/host/strictPort).
 // You can pass additional config via defineConfig({ vite: { ... } }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+import { sitemapXml } from "./src/lib/pages";
 
 export default defineConfig({
+  vite: {
+    plugins: [
+      {
+        name: "care-er:sitemap",
+        apply: "build",
+        generateBundle() {
+          // Keep the site map available even if the application server is down.
+          if (this.environment.name === "client") {
+            this.emitFile({ type: "asset", fileName: "sitemap.xml", source: sitemapXml() });
+          }
+        },
+      },
+    ],
+  },
   tanstackStart: {
     server: { entry: "server" },
   },

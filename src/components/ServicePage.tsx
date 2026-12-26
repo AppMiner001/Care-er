@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
@@ -33,7 +33,7 @@ export function ServicePage(p: ServicePageProps) {
   return (
     <>
       <SiteHeader forceDark />
-      <main>
+      <main id="main-content">
         <ServiceHero eyebrow={p.eyebrow} title={p.title} lede={p.lede} />
         <IntroSection intro={p.intro} />
         {p.insight && <InsightSection insight={p.insight} />}
@@ -54,12 +54,6 @@ function ServiceHero({
   lede,
 }: Pick<ServicePageProps, "eyebrow" | "title" | "lede">) {
   const num = eyebrow.replace("Tjänst ", "");
-  const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    const t = setTimeout(() => setReady(true), 80);
-    return () => clearTimeout(t);
-  }, []);
 
   return (
     <section
@@ -95,8 +89,7 @@ function ServiceHero({
           letterSpacing: "-0.06em",
           lineHeight: 0.78,
           color: "oklch(0.982 0.003 82 / 0.035)",
-          opacity: ready ? 1 : 0,
-          transition: "opacity 1800ms ease 400ms",
+          animation: "fade-in 1800ms ease 480ms backwards",
         }}
       >
         {num}
@@ -135,15 +128,14 @@ function ServiceHero({
 
         {/* Title */}
         <h1
-          className="mt-6 text-balance"
+          className="mt-6 text-balance animate-text-wipe"
           style={{
             fontSize: "clamp(2.75rem, 7vw, 6.5rem)",
             fontWeight: 700,
             lineHeight: 0.93,
             letterSpacing: "-0.042em",
             color: "oklch(0.982 0.003 82)",
-            clipPath: ready ? "inset(0 -16px -24px 0)" : "inset(0 100% 0 0)",
-            transition: ready ? "clip-path 1100ms cubic-bezier(0.16, 1, 0.3, 1) 320ms" : "none",
+            animationDelay: "400ms",
           }}
         >
           {title}
@@ -168,8 +160,7 @@ function ServiceHero({
             lineHeight: 1.6,
             fontStyle: "italic",
             color: "oklch(0.982 0.003 82 / 0.72)",
-            opacity: ready ? 1 : 0,
-            transition: ready ? "opacity 900ms ease 1050ms" : "none",
+            animation: "fade-in 900ms ease 1130ms backwards",
           }}
         >
           {lede}

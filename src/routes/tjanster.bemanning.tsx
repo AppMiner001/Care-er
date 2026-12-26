@@ -1,25 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ServicePage } from "@/components/ServicePage";
-import { absoluteUrl } from "@/lib/site-config";
+import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/tjanster/bemanning")({
-  head: () => ({
-    meta: [
-      { title: "Bemanning — care-er" },
-      {
-        name: "description",
-        content:
-          "Rätt människor när behov uppstår. Kompetens som fungerar från dag ett — bemanning byggd för kundmötet.",
-      },
-      { property: "og:title", content: "Bemanning — care-er" },
-      {
-        property: "og:description",
-        content: "Bemanning från care-er — människor som lyfter varumärket från första passet.",
-      },
-      { property: "og:url", content: absoluteUrl("/tjanster/bemanning") },
-    ],
-    links: [{ rel: "canonical", href: absoluteUrl("/tjanster/bemanning") }],
-  }),
+  head: () => pageHead("/tjanster/bemanning"),
   component: () => (
     <ServicePage
       eyebrow="Tjänst 02"

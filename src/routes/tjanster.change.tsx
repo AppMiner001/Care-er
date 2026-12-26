@@ -1,25 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ServicePage } from "@/components/ServicePage";
-import { absoluteUrl } from "@/lib/site-config";
+import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/tjanster/change")({
-  head: () => ({
-    meta: [
-      { title: "Transformation — care-er" },
-      {
-        name: "description",
-        content:
-          "Förändring, struktur och utveckling som fungerar i vardagen — inte bara i powerpoint.",
-      },
-      { property: "og:title", content: "Transformation — care-er" },
-      {
-        property: "og:description",
-        content: "Vi bygger förändring som håller efter att projektet är slut.",
-      },
-      { property: "og:url", content: absoluteUrl("/tjanster/change") },
-    ],
-    links: [{ rel: "canonical", href: absoluteUrl("/tjanster/change") }],
-  }),
+  head: () => pageHead("/tjanster/change"),
   component: () => (
     <ServicePage
       eyebrow="Tjänst 04"

@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useHydrated } from "@tanstack/react-router";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import {
   preloadCompanyContactDialog,
@@ -22,6 +22,7 @@ const primaryNav = [
 const careerNav = { to: "/karriar", label: "Karriär" } as const;
 
 export function SiteHeader({ forceDark = false }: { forceDark?: boolean }) {
+  const hydrated = useHydrated();
   const showCompanyContactDialog = useCompanyContactDialog();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -142,9 +143,19 @@ export function SiteHeader({ forceDark = false }: { forceDark?: boolean }) {
             }`}
           />
 
+          {/* Without scripts, the footer provides all links and contact details. */}
+          {!hydrated && (
+            <a
+              href="#sidfot"
+              className="rounded-full bg-[var(--color-background)] px-4 py-3 text-sm text-[var(--color-ink)]"
+            >
+              Meny och kontakt ↓
+            </a>
+          )}
+
           {/* Desktop nav */}
           <nav
-            className={`hidden lg:flex items-center gap-5 xl:gap-7 transition-opacity duration-300 ${navVisible ? "opacity-100" : "opacity-0 pointer-events-none"}`}
+            className={`hidden ${hydrated ? "lg:flex" : ""} items-center gap-5 xl:gap-7 transition-opacity duration-300 ${navVisible ? "opacity-100" : "opacity-0 pointer-events-none"}`}
           >
             {primaryNav.map((n) => (
               <Link
@@ -274,7 +285,7 @@ export function SiteHeader({ forceDark = false }: { forceDark?: boolean }) {
           {/* Mobile toggle — min 44×44px touch target */}
           <button
             ref={mobileMenuButtonRef}
-            className="lg:hidden p-3 -mr-3 min-w-[44px] min-h-[44px] flex flex-col justify-center items-center hover:opacity-70 transition-opacity duration-300"
+            className={`lg:hidden p-3 -mr-3 min-w-[44px] min-h-[44px] ${hydrated ? "flex" : "hidden"} flex-col justify-center items-center hover:opacity-70 transition-opacity duration-300`}
             style={{
               color:
                 useDark || !navVisible ? "oklch(0.982 0.003 82 / 0.80)" : "oklch(0.13 0.04 271)",

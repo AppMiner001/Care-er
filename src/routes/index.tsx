@@ -7,27 +7,10 @@ import { BeliefsSection } from "@/components/BeliefsSection";
 import { Services } from "@/components/Services";
 import { ModelSection } from "@/components/ModelSection";
 import { StatementSection } from "@/components/StatementSection";
-import { absoluteUrl } from "@/lib/site-config";
+import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "care-er — Vi bygger kundlojalitet." },
-      {
-        name: "description",
-        content:
-          "care-er är ett nordiskt kompetenshus inom bemanning, rekrytering, utbildning och förändring. Vi bygger kompetensen, beteendena och strukturerna som gör service till konkurrensfördel.",
-      },
-      { property: "og:title", content: "care-er — Vi bygger kundlojalitet." },
-      {
-        property: "og:description",
-        content:
-          "Kompetensen, beteendena och strukturerna som gör varje kundmöte till en konkurrensfördel — inte en slump.",
-      },
-      { property: "og:url", content: absoluteUrl("/") },
-    ],
-    links: [{ rel: "canonical", href: absoluteUrl("/") }],
-  }),
+  head: () => pageHead("/"),
   component: Index,
 });
 

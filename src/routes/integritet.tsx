@@ -1,21 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { absoluteUrl } from "@/lib/site-config";
+import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/integritet")({
-  head: () => ({
-    meta: [
-      { title: "Integritetspolicy — care-er" },
-      {
-        name: "description",
-        content: "Så behandlar Care-er AB personuppgifter när du kontaktar oss.",
-      },
-      { property: "og:title", content: "Integritetspolicy — care-er" },
-      { property: "og:url", content: absoluteUrl("/integritet") },
-    ],
-    links: [{ rel: "canonical", href: absoluteUrl("/integritet") }],
-  }),
+  head: () => pageHead("/integritet"),
   component: PrivacyPage,
 });
 
@@ -136,11 +125,7 @@ function PrivacyPage() {
               <address className="mt-5 not-italic">
                 <strong className="font-semibold text-[var(--color-ink)]">Care-er AB</strong>
                 <br />
-                <a
-                  className="underline underline-offset-4"
-                  href="https://www.care-er.se/"
-                  rel="home"
-                >
+                <a className="underline underline-offset-4" href="/" rel="home">
                   www.care-er.se
                 </a>
               </address>

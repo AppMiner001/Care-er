@@ -1,20 +1,15 @@
 import { useEffect, useRef } from "react";
 
-export function useReveal<T extends Element = HTMLElement>(
-  threshold = 0.05,
-) {
+export function useReveal<T extends Element = HTMLElement>(threshold = 0.05) {
   const ref = useRef<T>(null);
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || typeof IntersectionObserver === "undefined") return;
 
-    // Reveal immediately if already in viewport (e.g. top-of-page elements)
+    // Keep already visible server-rendered text from flashing on hydration.
     const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight && rect.bottom > 0) {
-      el.setAttribute("data-revealed", "");
-      return;
-    }
+    if (rect.top < window.innerHeight && rect.bottom > 0) return;
 
     const obs = new IntersectionObserver(
       ([entry]) => {

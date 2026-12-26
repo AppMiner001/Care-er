@@ -1,4 +1,6 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useHydrated } from "@tanstack/react-router";
+import { company } from "@/lib/site-config";
 import { CareerJoinDialog } from "./CareerJoinDialog";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
@@ -47,13 +49,6 @@ export function CareerPage() {
 }
 
 function CareerHero({ onJoin }: { onJoin: () => void }) {
-  const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    const timeout = window.setTimeout(() => setReady(true), 80);
-    return () => window.clearTimeout(timeout);
-  }, []);
-
   return (
     <section
       className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden pb-8 pt-24 text-[var(--color-background)] md:pb-10 md:pt-24"
@@ -63,27 +58,23 @@ function CareerHero({ onJoin }: { onJoin: () => void }) {
       <div className="container-care relative z-10">
         <div>
           <h1
-            className="max-w-[12ch]"
+            className="max-w-[12ch] animate-text-wipe"
             style={{
               fontSize: "clamp(3rem, 7.8vw, 9.4rem)",
               fontWeight: 700,
               lineHeight: 0.88,
               letterSpacing: "-0.045em",
-              clipPath: ready ? "inset(0 -20px -30px 0)" : "inset(0 100% 0 0)",
-              transition: ready ? "clip-path 1100ms cubic-bezier(0.16, 1, 0.3, 1) 120ms" : "none",
+              animationDelay: "200ms",
             }}
           >
-            <span className="block">Ett jobb ska leda</span>
+            <span className="block">Ett jobb ska leda</span>{" "}
             <span className="block">dig framåt.</span>
           </h1>
 
           <div
             className="mt-6 md:mt-8"
             style={{
-              opacity: ready ? 1 : 0,
-              transform: ready ? "translateY(0)" : "translateY(12px)",
-              transition:
-                "opacity 850ms ease 620ms, transform 850ms cubic-bezier(0.16, 1, 0.3, 1) 620ms",
+              animation: "reveal-up 850ms cubic-bezier(0.16, 1, 0.3, 1) 700ms backwards",
             }}
           >
             <p
@@ -673,9 +664,11 @@ function CareerFinale() {
 }
 
 function CareerCTA({ onClick, light = false }: { onClick: () => void; light?: boolean }) {
+  const hydrated = useHydrated();
+  const JoinAction = hydrated ? "button" : "a";
   return (
-    <button
-      type="button"
+    <JoinAction
+      {...(hydrated ? { type: "button" as const } : { href: `mailto:${company.email}` })}
       onClick={onClick}
       className={`inline-flex min-h-12 items-center gap-3 rounded-full px-7 py-3.5 text-sm font-semibold transition-all duration-300 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 ${
         light
@@ -685,7 +678,7 @@ function CareerCTA({ onClick, light = false }: { onClick: () => void; light?: bo
     >
       <span>Bli en del av care-er</span>
       <span aria-hidden>→</span>
-    </button>
+    </JoinAction>
   );
 }
 

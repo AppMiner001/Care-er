@@ -2,6 +2,7 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { SITE_URL } from "./lib/site-config";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -25,6 +26,23 @@ function brandedErrorResponse(): Response {
   });
 }
 
+// TanStack uses raw NUL separators in inline route IDs. Emit the equivalent
+// JavaScript escape so text readers don't mistake the HTML for binary data.
+function escapeRouteSeparators() {
+  const escaped = new TextEncoder().encode("\\u0000");
+  return new TransformStream<Uint8Array<ArrayBuffer>, Uint8Array<ArrayBuffer>>({
+    transform(chunk, controller) {
+      let start = 0;
+      for (let i = chunk.indexOf(0); i !== -1; i = chunk.indexOf(0, start)) {
+        if (i > start) controller.enqueue(chunk.subarray(start, i));
+        controller.enqueue(escaped);
+        start = i + 1;
+      }
+      if (start < chunk.length) controller.enqueue(chunk.subarray(start));
+    },
+  });
+}
+
 function withSecurityHeaders(response: Response): Response {
   const headers = new Headers(response.headers);
   headers.set(
@@ -36,7 +54,16 @@ function withSecurityHeaders(response: Response): Response {
   headers.set("X-Content-Type-Options", "nosniff");
   headers.set("X-Frame-Options", "DENY");
 
-  return new Response(response.body, {
+  let body = response.body;
+  if (
+    body &&
+    headers.get("content-type")?.startsWith("text/html") &&
+    !headers.has("content-encoding")
+  ) {
+    headers.delete("content-length");
+    body = body.pipeThrough(escapeRouteSeparators());
+  }
+  return new Response(body, {
     status: response.status,
     statusText: response.statusText,
     headers,
@@ -87,6 +114,10 @@ async function normalizeCatastrophicSsrResponse(response: Response): Promise<Res
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      const url = new URL(request.url);
+      if (url.hostname === "www.care-er.se") {
+        return withSecurityHeaders(Response.redirect(SITE_URL + url.pathname + url.search, 308));
+      }
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       return withSecurityHeaders(await normalizeCatastrophicSsrResponse(response));

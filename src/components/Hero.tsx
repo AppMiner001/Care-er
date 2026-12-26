@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useHydrated } from "@tanstack/react-router";
 import { useCompanyContactDialog } from "@/context/company-contact-dialog";
 import { useMagnetic } from "@/hooks/use-magnetic";
 
@@ -16,6 +16,8 @@ function prepareForAutoplay(video: HTMLVideoElement) {
 }
 
 export function Hero() {
+  const hydrated = useHydrated();
+  const ContactAction = hydrated ? "button" : "a";
   const openCompanyContactDialog = useCompanyContactDialog();
   const magneticRef = useMagnetic<HTMLDivElement>();
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -181,8 +183,7 @@ export function Hero() {
             }}
           >
             Vi bygger det som
-          </span>
-
+          </span>{" "}
           <span
             className="block animate-fade-up"
             style={{
@@ -194,8 +195,7 @@ export function Hero() {
             }}
           >
             händer i mötet
-          </span>
-
+          </span>{" "}
           <span
             className="block animate-fade-up mt-2"
             style={{
@@ -244,8 +244,8 @@ export function Hero() {
         >
           {/* Primary CTA — light button on dark video */}
           <div ref={magneticRef} style={{ display: "inline-flex" }}>
-            <button
-              type="button"
+            <ContactAction
+              {...(hydrated ? { type: "button" as const } : { href: "#sidfot" })}
               data-company-contact-trigger="hero"
               onClick={(event) => openCompanyContactDialog(event.currentTarget)}
               style={{
@@ -285,7 +285,7 @@ export function Hero() {
               }}
             >
               Prata med oss
-            </button>
+            </ContactAction>
           </div>
 
           {/* Secondary CTA */}

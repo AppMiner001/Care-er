@@ -1,19 +1,7 @@
-import { useState, useEffect, useRef } from "react";
+import { useReveal } from "@/hooks/use-reveal";
 
 export function StatementSection() {
-  const [visible, setVisible] = useState(false);
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const el = sectionRef.current;
-    if (!el) return;
-    const obs = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setVisible(true); },
-      { threshold: 0.2 }
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, []);
+  const sectionRef = useReveal<HTMLElement>(0.2);
 
   return (
     <section
@@ -42,17 +30,13 @@ export function StatementSection() {
       </div>
 
       <div className="container-care relative z-10 py-20 md:py-32 text-center">
-
         {/* Line 1 — wipes from left */}
         <p
-          className="text-[var(--color-background)]/42 leading-[0.91] tracking-[-0.042em]"
+          className="statement-line text-[var(--color-background)]/42 leading-[0.91] tracking-[-0.042em]"
           style={{
             fontSize: "clamp(2rem, 7.5vw, 8.5rem)",
             fontWeight: 300,
-            clipPath: visible ? "inset(0 -16px -24px 0)" : "inset(0 100% 0 0)",
-            transition: visible
-              ? "clip-path 1100ms cubic-bezier(0.16, 1, 0.3, 1) 150ms"
-              : "none",
+            animationDelay: "150ms",
           }}
         >
           I möten ni aldrig ser
@@ -60,19 +44,15 @@ export function StatementSection() {
 
         {/* Line 2 — wipes 480ms after line 1 */}
         <p
-          className="mt-3 md:mt-5 text-[var(--color-background)] leading-[0.91] tracking-[-0.042em]"
+          className="statement-line mt-3 md:mt-5 text-[var(--color-background)] leading-[0.91] tracking-[-0.042em]"
           style={{
             fontSize: "clamp(2rem, 7.5vw, 8.5rem)",
             fontWeight: 700,
-            clipPath: visible ? "inset(0 -16px -24px 0)" : "inset(0 100% 0 0)",
-            transition: visible
-              ? "clip-path 1100ms cubic-bezier(0.16, 1, 0.3, 1) 630ms"
-              : "none",
+            animationDelay: "630ms",
           }}
         >
           avgörs allt.
         </p>
-
       </div>
     </section>
   );
